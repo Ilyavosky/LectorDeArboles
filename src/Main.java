@@ -14,7 +14,23 @@ public class Main {
             Type nodeType = new TypeToken<Node<String>>() {}.getType();
             Node<String> root = gson.fromJson(json, nodeType);
 
-            System.out.println("Root value: " + root.getValue());
+            System.out.println("Valor de la raíz: " + root.getValue());
+
+            System.out.println("--- Análisis del Árbol ---");
+
+            int height = root.getHeight();
+            System.out.println("Altura: " + height);
+
+            int levels = height + 1;
+            System.out.println("Niveles (Altura + 1): " + levels);
+
+            int degree = root.getDegree();
+            System.out.println("Grado (Máx. Hijos): " + degree);
+
+            int order = root.getSize();
+            System.out.println("Orden (Tamaño Total): " + order);
+
+            System.out.println("--- Estructura ---");
             printTree(root, 0);
 
         } catch (Exception e) {
@@ -32,5 +48,4 @@ public class Main {
             printTree(child, level + 1);
         }
     }
-
 }
